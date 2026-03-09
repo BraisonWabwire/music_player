@@ -1,0 +1,103 @@
+import { VerticalBox, HorizontalBox, Slider, Button } from "std-widgets.slint";
+
+export component MusicPlayer inherits Window {
+    width: 420px;
+    height: 640px;
+    title: "Music Player";
+
+    in property <string> song_title: "Song Title";
+    in property <string> artist: "Artist Name";
+    in property <image> cover;
+
+    in-out property <float> progress: 0;
+    in-out property <float> volume: 50;
+
+    callback play();
+    callback pause();
+    callback next();
+    callback previous();
+
+    VerticalBox {
+        spacing: 20px;
+        padding: 20px;
+
+        Rectangle {
+            height: 280px;
+            border-radius: 12px;
+
+            Image {
+                source: root.cover;
+                width: parent.width;
+                height: parent.height;
+                image-fit: fill;
+            }
+        }
+
+        VerticalBox {
+            spacing: 6px;
+
+            Text {
+                text: root.song_title;
+                font-size: 22px;
+                font-weight: 700;
+                horizontal-alignment: center;
+            }
+
+            Text {
+                text: root.artist;
+                font-size: 16px;
+                color: #888;
+                horizontal-alignment: center;
+            }
+        }
+
+        Slider {
+            value: root.progress;
+            minimum: 0;
+            maximum: 100;
+        }
+
+        HorizontalBox {
+            spacing: 10px;
+
+            Text { text: "0:00"; }
+            Rectangle { horizontal-stretch: 1; }
+            Text { text: "3:45"; }
+        }
+
+        HorizontalBox {
+            spacing: 20px;
+            alignment: center;
+
+            Button {
+                text: "⏮";
+                clicked => { root.previous(); }
+            }
+
+            Button {
+                text: "⏯";
+                clicked => { root.play(); }
+            }
+
+            Button {
+                text: "⏭";
+                clicked => { root.next(); }
+            }
+        }
+
+        VerticalBox {
+            spacing: 6px;
+
+            Text {
+                text: "Volume";
+                horizontal-alignment: center;
+            }
+
+            Slider {
+                value: root.volume;
+                minimum: 0;
+                maximum: 100;
+            }
+        }
+    }
+}
